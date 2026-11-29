@@ -17,7 +17,7 @@
 ## Install
 
 1. `cp .env.example .env` and fill in the Jellyfin URL and key, plus `LOMBO_FAREWELL_MAINTAINERR_URL` or the file source settings.
-2. `mkdir data && chown 999 data`
+2. `mkdir data && sudo chown 999 data`
 3. `docker compose -f compose.example.yaml up -d`
 4. `docker compose -f compose.example.yaml exec lombo-farewell lombo-farewell doctor`
 
