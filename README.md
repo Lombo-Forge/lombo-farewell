@@ -146,11 +146,11 @@ A dry run on one real server has connected to Jellyfin and Maintainerr (`doctor`
 
 - **No collection has been written on a real Jellyfin.** The calls (`GET /Items` with `IncludeItemTypes=BoxSet`, `ParentId`, `Ids` and `SearchTerm`; `POST /Collections`; `POST` and `DELETE /Collections/{id}/Items`) follow what the original app did with an API key, but their exact replies on current Jellyfin versions are assumed, not confirmed. In particular: whether an API key sees a collection's members the way the code expects, whether a collection made this way shows in every client, and the title search by exact name.
 - **No scheduled title has been read from a real Maintainerr.** The three endpoints and the field names (`isActive`, `deleteAfterDays`, `mediaServerId`, `addDate`, `deletionDate`) come from the original app's code and may have changed in newer Maintainerr versions.
-- The third-audit fixes (shrink guard, owned-collection check, keep limit, redirect refusal, number checks, text cleaning, run lock) are covered by tests against the fake servers only. The lock and the redirect refusal were not tried against a real proxy or a real second process; the duplicate-collection race on a first run of two processes is prevented by the lock but was not run for real.
-- **The HTTP API** (`serve`) was tested only with a real socket on `127.0.0.1` and Python's own HTTP client, against the fake servers. It was never run behind a real Caddy or nginx (the two snippets in `examples/` are untested), never called from a real web page, and no Jellyfin client script uses it yet. IPv6 binds and a non-loopback bind were not tried. It has had no independent security review.
-- `leaving.json` is tested for its shape, its mode and its atomic write, but no other app reads it yet.
+- The later safety fixes (shrink guard, owned-collection check, keep limit, redirect refusal, number checks, text cleaning, run lock) are covered by tests against the fake servers only. The lock and the redirect refusal were not tried against a real proxy or a real second process; the duplicate-collection race on a first run of two processes is prevented by the lock but was not run for real.
+- **The HTTP API** (`serve`) was tested only with a real socket on `127.0.0.1` and Python's own HTTP client, against the fake servers. It was never run behind a real Caddy or nginx (the two snippets in `examples/` are untested), never called from a real web page, and no Jellyfin client script has called a real one. IPv6 binds and a non-loopback bind were not tried. It has had no independent security review.
+- `leaving.json` is tested for its shape, its mode and its atomic write, and no other app has read a real one yet.
 - No collection ordering: Jellyfin has no reorder call, so titles are added soonest first and clients sort as they like.
-- **Keep history, limits, the richer `leaving.json` and the two alert texts** (added after the first release) were tested against the fake servers only. `group_name` reads Maintainerr's collection `title`, which was not checked against a real Maintainerr. No page, panel or digest reads `leaving.json` or `keeps.json` yet.
+- **Keep history, limits, the richer `leaving.json` and the two alert texts** (added after the first release) were tested against the fake servers only. `group_name` reads Maintainerr's collection `title`, which was not checked against a real Maintainerr. Nothing has read a real `leaving.json` or `keeps.json` yet.
 
 ## FAQ
 
@@ -162,7 +162,7 @@ A dry run on one real server has connected to Jellyfin and Maintainerr (`doctor`
 
 **What if the tool deletes a title that is overdue?** It leaves the collection on the next round (the source no longer lists it).
 
-**Can a button in Jellyfin call it?** The server half exists (`serve`); the button belongs in a web-client script such as the Shelf plugin, which does not call it yet.
+**Can a button in Jellyfin call it?** The server half exists (`serve`). The [Shelf](https://github.com/Lombo-Forge/jellyfin-plugin-lomboshelf) plugin has an optional Keep button that calls it, tested only against a stand-in service so far.
 
 **Why does `keep` not work with the file source?** There is nothing to tell the other tool. Change the date or remove the line in your file.
 
