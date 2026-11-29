@@ -81,7 +81,7 @@ The source is a setting, `LOMBO_FAREWELL_SOURCE`:
 lombo-farewell keep "Alpha Movie"      # a unique part of the name works too
 ```
 
-It asks the source to push the deletion back by `KEEP_DAYS` days and notes in the state file that it was kept, and until when. Rules carried over from the original: a title can be kept only while it is inside its normal wait, and (from the state file) at most once every `KEEP_DAYS` days, so running the command twice in a row does nothing the second time; once the extra time is nearly used up it can be kept again. The state file is what remembers the last keep: if it is deleted, the limit starts over. By default there is no viewer-facing way to run `keep`; do not wire the command to a chat bot that viewers can use. Anything unclear (unknown title, two titles that match, source down) does nothing and says why.
+It asks the source to push the deletion back by `KEEP_DAYS` days and notes in the state file that it was kept, and until when. Rules carried over from the original (an earlier private script this app was rewritten from): a title can be kept only while it is inside its normal wait, and (from the state file) at most once every `KEEP_DAYS` days, so running the command twice in a row does nothing the second time; once the extra time is nearly used up it can be kept again. The state file is what remembers the last keep: if it is deleted, the limit starts over. By default there is no viewer-facing way to run `keep`; do not wire the command to a chat bot that viewers can use. Anything unclear (unknown title, two titles that match, source down) does nothing and says why.
 
 **Who kept it, and limits.** `--by NAME` (or `"by"` in the API call) is written to the state file, to the keep history (`keeps.json`) and to `leaving.json`, so a panel can show who keeps things. Two optional limits stop one person keeping everything for ever, both off by default: `LOMBO_FAREWELL_MAX_KEEPS_PER_PERSON` (the most keeps one person may make in any `KEEP_DAYS` days; while it is set every keep must carry a name) and `LOMBO_FAREWELL_MAX_KEEPS_PER_TITLE` (how many times one title may be kept while it stays on the list). A keep over a limit is refused with the reason, in a dry run too. The name is trusted as sent: see [docs/security.md](docs/security.md).
 
@@ -151,7 +151,6 @@ Everything here was tested against **fake servers written for the tests**, never
 - `leaving.json` is tested for its shape, its mode and its atomic write, but no other app reads it yet.
 - No collection ordering: Jellyfin has no reorder call, so titles are added soonest first and clients sort as they like.
 - **Keep history, limits, the richer `leaving.json` and the two alert texts** (added after the first release) were tested against the fake servers only. `group_name` reads Maintainerr's collection `title`, which was not checked against a real Maintainerr. No page, panel or digest reads `leaving.json` or `keeps.json` yet.
-- The container image was not built and the CI workflows were not run.
 
 ## FAQ
 
