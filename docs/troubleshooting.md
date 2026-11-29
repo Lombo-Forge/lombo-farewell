@@ -30,7 +30,7 @@
 | `the server redirected to ...` | The Jellyfin or Maintainerr URL answers with a redirect (often http to https). Set the URL to the final address; the API key is never sent to a redirect target. |
 | `[warn] ... is not a setting` | A `LOMBO_FAREWELL_*` name is misspelled; the default is in use. |
 | `[FAIL] webhook failed` | The alert was not sent; it is tried again next round. The collection was still updated. |
-| `cannot write ... Mount a writable folder at /data` | `chown 999 data` on the host folder, or set `LOMBO_FAREWELL_STATE_FILE`. |
+| `cannot write ... Mount a writable folder at /data` | `sudo chown 999 data` on the host folder, or set `LOMBO_FAREWELL_STATE_FILE`. |
 
 ## The collection does not appear
 
