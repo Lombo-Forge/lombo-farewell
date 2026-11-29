@@ -13,7 +13,7 @@
 
 Puts the titles that a cleanup tool is about to delete into a **"Leaving soon" collection** in Jellyfin, so viewers can see them in any app, and lets you postpone a deletion with one command. It only mirrors the list and postpones; it never deletes anything itself.
 
-> **Status: not run against real services.** LomboFarewell has been tested only against fake Jellyfin and Maintainerr servers. See [What is not verified](#what-is-not-verified). Keep it in dry-run mode until `plan` shows what you expect.
+> **Status: not tested end to end.** It has run in dry run against a real Jellyfin and Maintainerr, with nothing scheduled for deletion, so it has never changed anything there. The rest is tested against fake servers. See [What is not verified](#what-is-not-verified). Keep it in dry-run mode until `plan` shows what you expect.
 
 ```text
 $ lombo-farewell plan
@@ -142,10 +142,10 @@ Farewell has no web page and draws no button. What it gives a panel, a digest or
 
 ## What is not verified
 
-Everything here was tested against **fake servers written for the tests**, never against the real thing:
+A dry run on one real server has connected to Jellyfin and Maintainerr (`doctor` and `plan`, with nothing scheduled). Everything else was tested against **fake servers written for the tests**:
 
-- **Never run against a real Jellyfin.** The calls (`GET /Items` with `IncludeItemTypes=BoxSet`, `ParentId`, `Ids` and `SearchTerm`; `POST /Collections`; `POST` and `DELETE /Collections/{id}/Items`) follow what the original app did with an API key, but their exact replies on current Jellyfin versions are assumed, not confirmed. In particular: whether an API key sees a collection's members the way the code expects, whether a collection made this way shows in every client, and the title search by exact name.
-- **Never run against a real Maintainerr.** The three endpoints and the field names (`isActive`, `deleteAfterDays`, `mediaServerId`, `addDate`, `deletionDate`) come from the original app's code and may have changed in newer Maintainerr versions.
+- **No collection has been written on a real Jellyfin.** The calls (`GET /Items` with `IncludeItemTypes=BoxSet`, `ParentId`, `Ids` and `SearchTerm`; `POST /Collections`; `POST` and `DELETE /Collections/{id}/Items`) follow what the original app did with an API key, but their exact replies on current Jellyfin versions are assumed, not confirmed. In particular: whether an API key sees a collection's members the way the code expects, whether a collection made this way shows in every client, and the title search by exact name.
+- **No scheduled title has been read from a real Maintainerr.** The three endpoints and the field names (`isActive`, `deleteAfterDays`, `mediaServerId`, `addDate`, `deletionDate`) come from the original app's code and may have changed in newer Maintainerr versions.
 - The third-audit fixes (shrink guard, owned-collection check, keep limit, redirect refusal, number checks, text cleaning, run lock) are covered by tests against the fake servers only. The lock and the redirect refusal were not tried against a real proxy or a real second process; the duplicate-collection race on a first run of two processes is prevented by the lock but was not run for real.
 - **The HTTP API** (`serve`) was tested only with a real socket on `127.0.0.1` and Python's own HTTP client, against the fake servers. It was never run behind a real Caddy or nginx (the two snippets in `examples/` are untested), never called from a real web page, and no Jellyfin client script uses it yet. IPv6 binds and a non-loopback bind were not tried. It has had no independent security review.
 - `leaving.json` is tested for its shape, its mode and its atomic write, but no other app reads it yet.
