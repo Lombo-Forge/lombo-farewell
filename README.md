@@ -49,7 +49,7 @@ The collection shows titles, not dates (Jellyfin has no per-title text for a col
 2. Copy `.env.example` to `.env`; fill in the Jellyfin URL, the key and where Maintainerr answers (or switch to the file source, see below).
 3. Make the data folder writable for the container user and start it:
    ```sh
-   mkdir data && chown 999 data
+   mkdir data && sudo chown 999 data
    docker compose -f compose.example.yaml up -d
    docker compose -f compose.example.yaml exec lombo-farewell lombo-farewell doctor
    docker compose -f compose.example.yaml exec lombo-farewell lombo-farewell plan
