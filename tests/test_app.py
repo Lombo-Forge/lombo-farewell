@@ -442,3 +442,14 @@ def test_loop_survives_a_bad_round(env, fake, monkeypatch, capsys):
 def test_day_helper():
     assert cli._day(None) == "unknown"
     assert cli._day(NOW) == "2027-01-15"
+
+
+def test_a_reading_that_misses_a_title_does_not_forget_that_it_was_kept(env, fake, capsys):
+    fake.schedule((aid(1), 29))
+    assert main(["keep", "Alpha Movie"], {**env, **LIVE}) == 0
+    fake.schedule()  # the cleanup tool answers with nothing, for example while it restarts
+    assert main(["run"], {**env, **LIVE}) == 0
+    fake.schedule((aid(1), 29))
+    assert main(["keep", "Alpha Movie"], {**env, **LIVE}) == 1
+    assert "already kept" in capsys.readouterr().err
+    assert len(fake.postponed) == 1
