@@ -15,7 +15,7 @@
 2. Look the titles up in Jellyfin (names by id, or ids by exact name). Titles Jellyfin does not know are skipped and named in the output.
 3. Work out each title's days left, and sort soonest first. A title in two Maintainerr groups is listed once, with the sooner date.
 4. Compare with the collection: add what is missing, then remove what is stale (at most `MAX_REMOVALS_PER_ROUND`).
-5. With `DRY_RUN=false`: send an alert for any title 2 or more days overdue (once), and, with `ALERT_DELETING_SOON=true`, one for any title within a day of deletion (once); forget `kept` notes for titles that left the list; save the state file and `leaving.json`.
+5. With `DRY_RUN=false`: send an alert for any title 2 or more days overdue (once), and, with `ALERT_DELETING_SOON=true`, one for any title within a day of deletion (once); forget `kept` notes for titles that left the list (not when the reading is empty or has shrunk by more than half, which proves nothing); save the state file and `leaving.json`.
 
 ## How a deletion date is worked out
 

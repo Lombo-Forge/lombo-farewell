@@ -170,7 +170,9 @@ def _run_locked(cfg: Config, now: float) -> int:
     if report.collection and not report.foreign:
         saved["owned"] = report.collection  # made by this tool, or adopted on purpose
     live_ids = {e.item_id for e in entries}
-    saved["kept"] = {k: v for k, v in saved["kept"].items() if k in live_ids}
+    # An empty or sharply shrunk reading (see engine.sync) proves nothing: forgetting would reset the keep limits.
+    if entries and not report.shrink_blocked:
+        saved["kept"] = {k: v for k, v in saved["kept"].items() if k in live_ids or k in unresolved}
     late, remembered = core.overdue_to_alert(entries, set(saved["alerted"]))
     for e in late:
         text = (
