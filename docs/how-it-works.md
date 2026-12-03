@@ -28,7 +28,7 @@ The collection (`COLLECTION_NAME`, locked, made on the first live run) should ho
 - Nothing scheduled and no collection yet: no collection is made.
 - Titles are added in groups of 50, soonest first.
 - Stale titles are then removed, in groups of 50, but never more than `MAX_REMOVALS_PER_ROUND` in a round. The cap alone only slows an empty list down (60 titles would be gone in three hourly rounds), so there are two more guards:
-  - **Shrink guard:** when the wanted list is empty, or under half of what the collection holds, nothing is removed and a warning is printed. `ALLOW_SHRINK=true` switches this off (the cap still applies).
+  - **Shrink guard:** when the wanted list is empty, or under half of what the collection holds, and the collection holds more than 3 titles, nothing is removed and a warning is printed (a small collection may empty, so its last title does not stay for ever). `ALLOW_SHRINK=true` switches this off (the cap still applies).
   - **Unmatched titles stay:** a title the source lists but Jellyfin cannot match this round (an id it does not know, a name that now fits two titles) counts as still wanted for the removal step.
 - A collection that exists but is not the one this tool made (its id is not in the state file as `owned`) is left completely alone: no adds, no removals, a warning. `ADOPT=true` lets the tool take it over; the id is then remembered.
 - Only movies and shows are looked at, not seasons or episodes.

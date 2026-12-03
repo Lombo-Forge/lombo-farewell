@@ -53,6 +53,16 @@ def test_a_list_that_drops_under_half_removes_nothing_until_allowed(env, fake):
     assert sorted(fake.members()) == [aid(1), aid(2)]
 
 
+def test_a_small_collection_may_empty(env, fake):
+    live = {**env, **LIVE}
+    fake.items = {aid(1): "Title 1"}
+    fake.schedule((aid(1), 20))
+    assert main(["run"], live) == 0
+    fake.schedule()  # its last title was watched, kept or removed from the cleanup tool
+    assert main(["run"], live) == 0
+    assert fake.members() == []
+
+
 def test_a_normal_small_change_still_goes_through(env, fake):
     live = {**env, **LIVE}
     fake.items = {aid(n): f"Title {n}" for n in range(1, 7)}
