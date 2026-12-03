@@ -113,7 +113,8 @@ def sync(
     d = core.diff(have, want, cfg.max_removals_per_round, keep_ids)
     report.added, report.removed, report.held_back = list(d.add), list(d.remove), list(d.held_back)
     kept_total = len(set(want) | set(keep_ids))
-    if have and not cfg.allow_shrink and (kept_total == 0 or kept_total * 2 < len(have)) and report.removed:
+    # A collection of 3 or fewer may empty: else its last title stays for ever, and a bad reading costs little.
+    if len(have) > 3 and not cfg.allow_shrink and (kept_total == 0 or kept_total * 2 < len(have)) and report.removed:
         report.shrink_blocked = True
         report.held_back = report.removed + report.held_back
         report.removed = []
