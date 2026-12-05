@@ -34,6 +34,7 @@ collection: would create it with 2 title(s)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
+- [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
 
 ## What it does and does not do
@@ -171,6 +172,17 @@ A dry run on one real server has connected to Jellyfin and Maintainerr (`doctor`
 **Can a button in Jellyfin call it?** The server half exists (`serve`). The [Shelf](https://github.com/Lombo-Forge/jellyfin-plugin-lomboshelf) plugin has an optional Keep button that calls it, tested only against a stand-in service so far.
 
 **Why does `keep` not work with the file source?** There is nothing to tell the other tool. Change the date or remove the line in your file.
+
+## Go further
+
+The quick start above is the whole app; nothing here is needed to use it. When you want more:
+
+- **Tune it:** every setting is in [Settings](#settings) and [.env.example](.env.example).
+- **Build it into your own dashboard:** [docs/contracts.md](docs/contracts.md): the leaving list and the keep call, for a "Keep it longer" button.
+- **Change what it does:** open this repository in a coding agent and ask for the change; its `adapt` skill
+  (`.claude/skills/adapt/`) keeps the safety checks in place. How the code is laid out: [docs/architecture.md](docs/architecture.md).
+- **Wire it into a whole server**, next to the other Lombo-Forge apps, the way the author's is:
+  [the map](https://github.com/Lombo-Forge/lombo/blob/main/docs/integrate.md).
 
 ## Contributing and licence
 
