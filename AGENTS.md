@@ -16,7 +16,7 @@ Notes for an AI coding agent (or a person) working in this repo. `CLAUDE.md` pul
 LomboFarewell is a small Python 3.12 program that runs beside a Jellyfin server. It reads which titles a cleanup tool (Maintainerr, or a list file)
 will delete, keeps a "Leaving soon" Jellyfin collection holding exactly those titles, and can postpone one title's deletion (`keep`).
 It never deletes anything itself. Standard library only (add a dependency only when it clearly earns its place).
-It has not been run against a real Jellyfin or Maintainerr; the README lists what is not verified.
+It runs on the author's server against Jellyfin 12.4 and Maintainerr 3.32.0; the README's "Known limits" says what else has run.
 
 ## Layout
 

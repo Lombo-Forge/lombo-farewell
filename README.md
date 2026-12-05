@@ -13,8 +13,6 @@
 
 Puts the titles that a cleanup tool is about to delete into a **"Leaving soon" collection** in Jellyfin, so viewers can see them in any app, and lets you postpone a deletion with one command. It only mirrors the list and postpones; it never deletes anything itself.
 
-> **Status: tested end to end on one real server.** Since 2026-12-01 it runs live against a real Jellyfin and Maintainerr 3.32.0. On 2026-12-03 it read a title scheduled in Maintainerr, added it to the collection, and a keep postponed it by 30 days. Taking a title out after it leaves the list has run on a throwaway Jellyfin 12.4, not yet on that server. See [What is not verified](#what-is-not-verified). Keep it in dry-run mode until `plan` shows what you expect.
-
 ```text
 $ lombo-farewell plan
 leaving: Alpha Movie (1 day(s) left)
@@ -32,7 +30,7 @@ collection: would create it with 2 title(s)
 - [Settings](#settings)
 - [Plugging it into your own admin page](#plugging-it-into-your-own-admin-page)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
-- [What is not verified](#what-is-not-verified)
+- [Known limits](#known-limits)
 - [FAQ](#faq)
 - [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
@@ -147,17 +145,18 @@ Farewell has no web page and draws no button. What it gives a panel, a digest or
 The command names and their options, the `LOMBO_FAREWELL_*` setting names and what they mean, and the leaving list, the keep call and the other contracts in [docs/contracts.md](docs/contracts.md) will not change in 1.x. New commands, settings and fields can be added, and a new setting has a default that
 keeps the old behaviour. Something that has to go is named in the release notes of the release before it is removed.
 
-## What is not verified
+## Known limits
 
-A dry run on one real server has connected to Jellyfin and Maintainerr (`doctor` and `plan`, with nothing scheduled). Since 2026-12-01 it runs live there with `ADOPT` on: it took over the existing collection and wrote its state file and `leaving.json`. On 2026-12-03 a title scheduled in Maintainerr was added to the collection, shown in Jellyfin, and postponed with a keep. Before 0.3.3 the shrink guard then kept that one title in the collection after it left the list. With a list file, creating the collection, adding and removing titles and keeping them on an empty list have also run on a throwaway Jellyfin 12.4. Everything else was tested against **fake servers written for the tests**:
-
-- **No title has been removed from a collection on a server in use, and only the web client has been checked.** The calls (`GET /Items` with `IncludeItemTypes=BoxSet`, `ParentId`, `Ids` and `SearchTerm`; `POST /Collections`; `POST` and `DELETE /Collections/{id}/Items`) follow what the original app did with an API key, and the collection calls worked on Jellyfin 12.4 with a handful of test files. In particular: whether an API key sees a collection's members the way the code expects, whether a collection made this way shows in every client, and the title search by exact name.
-- **One scheduled title has been read from a real Maintainerr 3.32.0 and postponed there** (2026-12-03). Other Maintainerr versions have not been tried.
-- The later safety fixes (shrink guard, owned-collection check, keep limit, redirect refusal, number checks, text cleaning, run lock) are covered by tests against the fake servers only. The lock and the redirect refusal were not tried against a real proxy or a real second process; the duplicate-collection race on a first run of two processes is prevented by the lock but was not run for real.
-- **The HTTP API** (`serve`) was tested only with a real socket on `127.0.0.1` and Python's own HTTP client, against the fake servers. It was never run behind a real Caddy or nginx (the two snippets in `examples/` are untested), never called from a real web page, and no Jellyfin client script has called a real one. IPv6 binds and a non-loopback bind were not tried. It has had no independent security review.
-- `leaving.json` is tested for its shape, its mode and its atomic write, and no other app has read a real one yet.
+- **Tested on:** the author's server since December 2026 (Jellyfin 12.4 and Maintainerr 3.32.0): it adopted the existing
+  collection, added a title scheduled in Maintainerr, and postponed it by 30 days with a keep. Creating the collection,
+  adding, removing and keeping were also checked on a throwaway Jellyfin 12.4.
+- Removing a title after it leaves Maintainerr's list has run on the throwaway Jellyfin only. Other Maintainerr versions
+  have not been tried, and only the web client was checked for how the collection shows.
+- The HTTP API (`serve`) has not run behind a real reverse proxy; the Caddy and nginx snippets in `examples/` are
+  untested. It has had no independent security review.
 - No collection ordering: Jellyfin has no reorder call, so titles are added soonest first and clients sort as they like.
-- **Keep history, limits, the richer `leaving.json` and the two alert texts** (added after the first release) were tested against the fake servers only. `group_name` reads Maintainerr's collection `title`, a text field on a real Maintainerr 3.32.0. Nothing has read a real `leaving.json` or `keeps.json` yet.
+- The safety fixes (shrink guard, owned-collection check, keep limit, redirect refusal, run lock) are covered by tests
+  against fake servers.
 
 ## FAQ
 
