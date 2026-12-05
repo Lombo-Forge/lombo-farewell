@@ -31,6 +31,7 @@ collection: would create it with 2 title(s)
 - [Keeping a title longer](#keeping-a-title-longer)
 - [Settings](#settings)
 - [Plugging it into your own admin page](#plugging-it-into-your-own-admin-page)
+- [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
 - [Contributing and licence](#contributing-and-licence)
@@ -139,6 +140,11 @@ Farewell has no web page and draws no button. What it gives a panel, a digest or
 - **Watching or favouriting a title takes it off the list.** That is a rule in Maintainerr, not in Farewell; the title leaves the list on the next round after Maintainerr drops it.
 - **Another tool that skips titles about to go** (for example a converter's to-do list) reads `leaving.json` and skips every listed entry except those with a `kept.at` less than `KEEP_DAYS` days old (a title kept lately is safe for now).
 - **A weekly digest** reads the same file; there is nothing to call.
+
+## What stays the same in 1.x
+
+The command names and their options, the `LOMBO_FAREWELL_*` setting names and what they mean, and the leaving list, the keep call and the other contracts in [docs/contracts.md](docs/contracts.md) will not change in 1.x. New commands, settings and fields can be added, and a new setting has a default that
+keeps the old behaviour. Something that has to go is named in the release notes of the release before it is removed.
 
 ## What is not verified
 
