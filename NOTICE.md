@@ -11,3 +11,4 @@ are used only to say what this works with.
 - Cinzel (type for the banner and icon artwork): SIL Open Font License 1.1.
 - Maintainerr's HTTP interface (`/api/collections`, `/api/collections/media`, `/api/collections/media/postpone`)
   is used as described by that project. No Maintainerr code is included.
+- Talks to Jellyfin over its HTTP API, as documented by that project. No Jellyfin code is included.
