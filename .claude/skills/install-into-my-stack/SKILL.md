@@ -19,3 +19,9 @@ Then:
 - Run `lombo-farewell doctor`, fix every `[FAIL]`, then `lombo-farewell plan`. Leave `DRY_RUN=true` until the user has read `plan` and agrees.
 - Going live (`DRY_RUN=false`) is the user's decision. Remind them: the app only fills one collection and can postpone a deletion; it never deletes.
 - Say plainly that the app has not been tested against a real Jellyfin or Maintainerr yet.
+
+## More than the basic install
+
+If they want a "Keep it longer" button in Jellyfin or their dashboard: follow `docs/contracts.md`, "The keep call". Fit it to their project (their web framework, their compose file), add a test on their side, and
+end with that page's checks. Every connection between the apps and a dashboard is mapped in
+https://github.com/Lombo-Forge/lombo/blob/main/docs/integrate.md.
